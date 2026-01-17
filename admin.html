@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gulhida Brand - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Admin Login Form -->
+    <div class="admin-login" id="adminLogin">
+        <div class="login-container">
+            <div class="login-card">
+                <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+                <p>Kirish uchun admin parolini kiriting</p>
+                
+                <form id="adminLoginForm">
+                    <div class="mb-3">
+                        <label for="adminUsername" class="form-label">Foydalanuvchi nomi</label>
+                        <input type="text" class="form-control" id="adminUsername" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="adminPassword" class="form-label">Parol</label>
+                        <input type="password" class="form-control" id="adminPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <a href="index.html" class="text-decoration-none">
+                        <i class="fas fa-arrow-left"></i> Bosh sahifaga qaytish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (dastlab yashirin) -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <!-- Admin Navbar -->
+        <nav class="admin-navbar">
+            <div class="admin-nav-container">
+                <div class="admin-brand">
+                    <i class="fas fa-user-shield"></i>
+                    <h2>Gulhida Brand Admin</h2>
+                </div>
+                <div class="admin-nav-links">
+                    <button class="admin-nav-btn active" data-section="products">
+                        <i class="fas fa-box"></i> Mahsulotlar
+                    </button>
+                    <button class="admin-nav-btn" data-section="orders">
+                        <i class="fas fa-shopping-bag"></i> Buyurtmalar
+                    </button>
+                    <button class="admin-nav-btn" data-section="users">
+                        <i class="fas fa-users"></i> Foydalanuvchilar
+                    </button>
+                    <button class="admin-nav-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Chiqish
+                    </button>
+                    <a href="index.html" class="admin-nav-btn">
+                        <i class="fas fa-home"></i> Saytga
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Content -->
+        <div class="admin-content">
+            <!-- Mahsulotlar boshqaruvi -->
+            <section class="admin-section active" id="productsSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-box"></i> Mahsulotlar Boshqaruvi</h3>
+                    <button class="btn btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Yangi mahsulot
+                    </button>
+                </div>
+
+                <!-- Mahsulotlar jadvali -->
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Rasm</th>
+                                <th>Nomi</th>
+                                <th>Ta'rif</th>
+                                <th>Narx</th>
+                                <th>Kategoriya</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <!-- Mahsulotlar JavaScript orqali yuklanadi -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Buyurtmalar -->
+            <section class="admin-section" id="ordersSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-shopping-bag"></i> Buyurtmalar</h3>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Buyurtma ID</th>
+                                <th>Foydalanuvchi</th>
+                                <th>Mahsulotlar</th>
+                                <th>Summa</th>
+                                <th>Holati</th>
+                                <th>Sana</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <!-- Buyurtmalar JavaScript orqali yuklanadi -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Foydalanuvchilar -->
+            <section class="admin-section" id="usersSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-users"></i> Foydalanuvchilar</h3>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Ism</th>
+                                <th>Familiya</th>
+                                <th>Email</th>
+                                <th>Telefon</th>
+                                <th>Ro'yxatdan o'tish</th>
+                                <th>Buyurtmalar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- Foydalanuvchilar JavaScript orqali yuklanadi -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Mahsulot qo'shish/modal oynasi -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modalTitle">Yangi mahsulot qo'shish</h4>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="productName" class="form-label">Mahsulot nomi *</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="productPrice" class="form-label">Narx (so'm) *</label>
+                            <input type="number" class="form-control" id="productPrice" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="productCategory" class="form-label">Kategoriya *</label>
+                            <select class="form-control" id="productCategory" required>
+                                <option value="">Tanlang</option>
+                                <option value="yuz">Yuz uchun</option>
+                                <option value="lab">Lab bo'yoglari</option>
+                                <option value="koz">Ko'z uchun</option>
+                                <option value="soch">Soch uchun</option>
+                                <option value="nabor">Nabor</option>
+                                <option value="atir">Atir</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="productImage" class="form-label">Rasm URL *</label>
+                            <input type="url" class="form-control" id="productImage" required>
+                            <small class="text-muted">Internetdagi rasm manzilini kiriting</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="productDescription" class="form-label">Ta'rif *</label>
+                        <textarea class="form-control" id="productDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="productFeatured">
+                        <label class="form-check-label" for="productFeatured">Featured mahsulot sifatida ko'rsatish</label>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Bekor qilish</button>
+                        <button type="submit" class="btn btn-primary" id="saveProductBtn">
+                            <i class="fas fa-save"></i> Saqlash
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
